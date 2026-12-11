@@ -1,0 +1,10 @@
+# Formulas the demo monitor switches between (equal weights: each is
+# monitored about half of the time). Edit, then reload with
+#   docker compose kill -s HUP monitor
+#
+# "Whenever x is positive, it becomes negative within 20 seconds."
+- formula: G ((x > 0) -> F[0,20] (x < 0))
+  weight: 1
+# The same for y.
+- formula: G ((y > 0) -> F[0,20] (y < 0))
+  weight: 1

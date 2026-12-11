@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      # Builds the monitor and runs the unit tests (`lake test`) in Docker.
+      - name: Build and unit-test
+        run: docker build -f docker/Dockerfile -t stl-monitor .
+      # Monitor + Python sensors talking gRPC across containers.
+      - name: Integration test
+        run: test/integration/run.sh

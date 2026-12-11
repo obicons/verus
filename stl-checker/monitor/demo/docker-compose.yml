@@ -1,0 +1,29 @@
+# STL monitor demo: one Python sensor publishing random x and y, one monitor
+# switching every minute between two bounded-response formulas.
+#
+#   docker compose up --build
+services:
+  monitor:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command:
+      - --listen-address=0.0.0.0:50051
+      - --configuration-file=/etc/stl/config.yaml
+      - --period=60
+    volumes:
+      - ./config:/etc/stl:ro
+
+  sensor:
+    build:
+      context: ..
+      dockerfile: demo/sensor/Dockerfile
+    environment:
+      MONITOR_ADDRESS: monitor:50051
+      SENSOR_ID: demo-sensor
+      # Address the monitor dials back (this service's name on the network).
+      SENSOR_ADDRESS: sensor:6000
+      SAMPLE_PERIOD: "0.5"       # seconds between samples
+      FLIP_PROBABILITY: "0.04"   # chance per sample that a signal changes sign
+    depends_on:
+      - monitor

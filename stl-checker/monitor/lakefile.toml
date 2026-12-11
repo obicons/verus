@@ -1,0 +1,32 @@
+name = "monitor"
+version = "0.1.0"
+defaultTargets = ["monitor"]
+testDriver = "stl_test"
+
+[[lean_lib]]
+name = "Monitor"
+
+[[lean_exe]]
+name = "monitor"
+root = "Main"
+
+[[lean_lib]]
+name = "MonitorTest"
+
+[[lean_exe]]
+name = "stl_test"
+root = "MonitorTest.STL"
+
+[[lean_exe]]
+name = "stl_bench"
+root = "MonitorTest.Bench"
+
+[[require]]
+name = "lean-grpc"
+git = "https://github.com/RileyBetts/lean-grpc.git"
+rev = "v1.7.0"
+
+[[require]]
+name = "L4YAML"
+git = "https://github.com/nasa-jpl/L4YAML.git"
+rev = "d5cf364dd623863b4c4ccae06bb6753e2c12df72"

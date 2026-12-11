@@ -1,0 +1,50 @@
+// Sensor protocol: served by each sensor, called by the monitor.
+//
+// After a sensor registers (registration.proto), the monitor connects to the
+// sensor's address and calls Subscribe to receive every signal the sensor
+// exports, for as long as the stream stays open.
+syntax = "proto3";
+
+package stlmonitor.v1;
+
+option java_multiple_files = true;
+option java_package = "io.stlchecker.monitor.v1";
+option go_package = "stlchecker/gen/stlmonitor/v1;stlmonitorv1";
+
+service Sensor {
+  // Stream all of the sensor's signals to the caller.
+  //
+  // The stream is open-ended: the sensor sends a Snapshot whenever one or
+  // more of its signals are sampled, and keeps the stream open until the
+  // caller cancels it or the sensor shuts down. The sensor should start by
+  // sending the current value of every exported signal, so the monitor has
+  // a value for each signal without waiting for it to change.
+  //
+  // A sensor may serve several concurrent subscriptions; each receives every
+  // snapshot sent after it subscribed (plus the initial values).
+  rpc Subscribe(SubscribeRequest) returns (stream Snapshot);
+}
+
+message SubscribeRequest {
+  // sensor_id the caller expects to reach. If non-empty and it does not match
+  // the sensor's own id, the sensor fails the call with FAILED_PRECONDITION.
+  // This catches stale registrations whose address now belongs to another
+  // sensor.
+  string sensor_id = 1;
+}
+
+// Samples of one or more signals, taken together. The monitor timestamps each
+// snapshot on arrival (sensors do not send a time) and treats it as a single
+// trace point, so signals that change together should be sent together.
+message Snapshot {
+  // Must be non-empty, with each signal at most once. Only signals declared at
+  // registration may appear; others are ignored.
+  repeated Sample samples = 1;
+}
+
+message Sample {
+  // Name of the signal, as declared in SignalDescriptor.name.
+  string signal = 1;
+
+  double value = 2;
+}

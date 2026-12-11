@@ -1,0 +1,73 @@
+// Registration protocol: served by the monitor, called by sensors.
+//
+// A sensor announces itself by calling Register with the address at which it
+// serves the Sensor protocol (sensor.proto) and the signals it exports. The
+// monitor then connects to that address and subscribes to the sensor.
+syntax = "proto3";
+
+package stlmonitor.v1;
+
+option java_multiple_files = true;
+option java_package = "io.stlchecker.monitor.v1";
+option go_package = "stlchecker/gen/stlmonitor/v1;stlmonitorv1";
+
+service Registration {
+  // Register a sensor, or replace the registration of a sensor with the same
+  // sensor_id (e.g. after the sensor restarts or moves to a new address).
+  //
+  // On success the monitor will connect to `address` and call
+  // Sensor.Subscribe. Registration only records the sensor; the monitor's
+  // connection attempt happens asynchronously.
+  //
+  // Errors:
+  //   INVALID_ARGUMENT  missing sensor_id, malformed or unresolvable address,
+  //                     no signals, or empty or duplicate signal names.
+  //   ALREADY_EXISTS    a signal name is already exported by a *different*
+  //                     sensor. Signal names are global: they are the names
+  //                     used in STL formulas.
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+
+  // Remove a sensor's registration. The monitor cancels its subscription and
+  // the sensor's signals become available for other sensors to register.
+  //
+  // Errors:
+  //   NOT_FOUND  no sensor with this sensor_id is registered.
+  rpc Unregister(UnregisterRequest) returns (UnregisterResponse);
+}
+
+message RegisterRequest {
+  // Stable, unique identifier for the sensor, chosen by the sensor.
+  string sensor_id = 1;
+
+  // Plaintext (h2c) gRPC target at which the sensor serves the Sensor service,
+  // as "host:port", e.g. "10.0.0.7:50051" or "sensor-3:50051". The host must
+  // resolve to an IPv4 address when Register is called.
+  string address = 2;
+
+  // Signals exported by the sensor. Must be non-empty.
+  repeated SignalDescriptor signals = 3;
+}
+
+// Describes one signal exported by a sensor.
+message SignalDescriptor {
+  // Signal name, as referenced from STL formulas. Unique across all sensors
+  // registered with a monitor.
+  string name = 1;
+
+  // Optional unit of measurement, e.g. "m/s". Informational only.
+  string unit = 2;
+
+  // Optional human-readable description. Informational only.
+  string description = 3;
+}
+
+message RegisterResponse {
+  // Echo of the registered sensor_id.
+  string sensor_id = 1;
+}
+
+message UnregisterRequest {
+  string sensor_id = 1;
+}
+
+message UnregisterResponse {}
