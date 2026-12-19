@@ -1,0 +1,21 @@
+{
+  "validator": {
+    "repository": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation",
+    "release": "2026-09",
+    "plugin_version": "0.63.0",
+    "archive_url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/download/2026-09/jupyter-sysml-kernel-0.63.0.zip",
+    "archive_sha256": "de815646d0d3ca9499914c94a64ea156ae60926866534fbae6fe0607953bf321",
+    "jar_sha256": "0de2fb9fdc19da3c00194bbb7e394a793e579a1e02f171279544e83e4a1fb376",
+    "scope": "External official syntax/static semantic validator with bundled standard library"
+  },
+  "reference_evaluator": {
+    "repository": "https://github.com/ggustavs/vehicle-stl",
+    "commit": "c97f91eda3960a02cc19b3b4e995e40c67dfb894",
+    "scope": "Exact and log-sum-exp Always/Eventually and inclusive-prefix Until differential comparisons"
+  },
+  "tested_runtime": {
+    "python": "3.12.13",
+    "torch": "2.6.0+cpu",
+    "pytest": "8.4.2"
+  }
+}

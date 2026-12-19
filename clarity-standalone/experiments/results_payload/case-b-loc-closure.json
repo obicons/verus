@@ -1,0 +1,1371 @@
+{
+ "linear (buck, motor, pendulum)": {
+  "files": {
+   "case-b/casebpaths.py": {
+    "lines": 41,
+    "nonblank": 33,
+    "code": 33
+   },
+   "case-b/certificate/compose_episode.py": {
+    "lines": 266,
+    "nonblank": 242,
+    "code": 231
+   },
+   "case-b/certificate/episode_bundle.py": {
+    "lines": 129,
+    "nonblank": 107,
+    "code": 107
+   },
+   "case-b/certificate/episode_closure.py": {
+    "lines": 97,
+    "nonblank": 90,
+    "code": 89
+   },
+   "case-b/certificate/episode_entry.py": {
+    "lines": 159,
+    "nonblank": 151,
+    "code": 123
+   },
+   "case-b/certificate/episode_envelope.py": {
+    "lines": 90,
+    "nonblank": 84,
+    "code": 81
+   },
+   "case-b/certificate/episode_error.py": {
+    "lines": 58,
+    "nonblank": 50,
+    "code": 47
+   },
+   "case-b/certificate/episode_hold.py": {
+    "lines": 73,
+    "nonblank": 61,
+    "code": 59
+   },
+   "case-b/certificate/episode_models.py": {
+    "lines": 92,
+    "nonblank": 81,
+    "code": 75
+   },
+   "case-b/certificate/episode_runtime.py": {
+    "lines": 110,
+    "nonblank": 91,
+    "code": 84
+   },
+   "case-b/certificate/episode_source.py": {
+    "lines": 214,
+    "nonblank": 183,
+    "code": 174
+   },
+   "case-b/certificate/onset_closure.py": {
+    "lines": 64,
+    "nonblank": 56,
+    "code": 54
+   },
+   "case-b/proof/case_b_proof/algebra.py": {
+    "lines": 112,
+    "nonblank": 80,
+    "code": 80
+   },
+   "case-b/proof/case_b_proof/application_links.py": {
+    "lines": 71,
+    "nonblank": 66,
+    "code": 66
+   },
+   "case-b/proof/case_b_proof/backend_bindings.py": {
+    "lines": 62,
+    "nonblank": 56,
+    "code": 55
+   },
+   "case-b/proof/case_b_proof/composition_closure.py": {
+    "lines": 106,
+    "nonblank": 97,
+    "code": 90
+   },
+   "case-b/proof/case_b_proof/domain_closure.py": {
+    "lines": 237,
+    "nonblank": 220,
+    "code": 213
+   },
+   "case-b/proof/case_b_proof/final_context.py": {
+    "lines": 147,
+    "nonblank": 139,
+    "code": 134
+   },
+   "case-b/proof/case_b_proof/final_models.py": {
+    "lines": 192,
+    "nonblank": 180,
+    "code": 173
+   },
+   "case-b/proof/case_b_proof/history_application.py": {
+    "lines": 159,
+    "nonblank": 143,
+    "code": 140
+   },
+   "case-b/proof/case_b_proof/history_models.py": {
+    "lines": 49,
+    "nonblank": 45,
+    "code": 45
+   },
+   "case-b/proof/case_b_proof/hold_application.py": {
+    "lines": 238,
+    "nonblank": 223,
+    "code": 218
+   },
+   "case-b/proof/case_b_proof/hold_models.py": {
+    "lines": 64,
+    "nonblank": 54,
+    "code": 52
+   },
+   "case-b/proof/case_b_proof/models.py": {
+    "lines": 79,
+    "nonblank": 70,
+    "code": 70
+   },
+   "case-b/proof/case_b_proof/native_motor.py": {
+    "lines": 217,
+    "nonblank": 197,
+    "code": 195
+   },
+   "case-b/proof/case_b_proof/numerical_application.py": {
+    "lines": 94,
+    "nonblank": 90,
+    "code": 87
+   },
+   "case-b/proof/case_b_proof/preservation_models.py": {
+    "lines": 354,
+    "nonblank": 326,
+    "code": 322
+   },
+   "case-b/proof/case_b_proof/runner.py": {
+    "lines": 45,
+    "nonblank": 43,
+    "code": 43
+   },
+   "case-b/proof/case_b_proof/runtime_equations.py": {
+    "lines": 198,
+    "nonblank": 187,
+    "code": 185
+   },
+   "case-b/proof/case_b_proof/runtime_order.py": {
+    "lines": 214,
+    "nonblank": 200,
+    "code": 199
+   },
+   "case-b/proof/case_b_proof/source_trace.py": {
+    "lines": 101,
+    "nonblank": 94,
+    "code": 92
+   },
+   "case-b/proof/case_b_proof/support.py": {
+    "lines": 153,
+    "nonblank": 136,
+    "code": 133
+   },
+   "case-b/proof/case_b_proof/table_shield.py": {
+    "lines": 363,
+    "nonblank": 335,
+    "code": 327
+   },
+   "case-b/proof/prove_backend_application.py": {
+    "lines": 102,
+    "nonblank": 94,
+    "code": 92
+   },
+   "case-b/proof/prove_final_composition.py": {
+    "lines": 77,
+    "nonblank": 71,
+    "code": 69
+   },
+   "case-b/proof/prove_history_application.py": {
+    "lines": 83,
+    "nonblank": 75,
+    "code": 71
+   },
+   "case-b/proof/prove_step_preservation.py": {
+    "lines": 139,
+    "nonblank": 130,
+    "code": 126
+   },
+   "case-b/proof/verify_case_b.py": {
+    "lines": 245,
+    "nonblank": 228,
+    "code": 216
+   },
+   "clarity/continuous_hold.py": {
+    "lines": 62,
+    "nonblank": 51,
+    "code": 50
+   },
+   "clarity/cstr/model.py": {
+    "lines": 170,
+    "nonblank": 154,
+    "code": 147
+   },
+   "clarity/cstr/shield.py": {
+    "lines": 230,
+    "nonblank": 195,
+    "code": 185
+   },
+   "clarity/cstr/taylor_recovery.py": {
+    "lines": 356,
+    "nonblank": 307,
+    "code": 294
+   },
+   "clarity/cstr/verification.py": {
+    "lines": 33,
+    "nonblank": 29,
+    "code": 28
+   },
+   "clarity/dc_motor/bridge.py": {
+    "lines": 19,
+    "nonblank": 16,
+    "code": 14
+   },
+   "clarity/dc_motor/experiment_policy.py": {
+    "lines": 43,
+    "nonblank": 35,
+    "code": 35
+   },
+   "clarity/dc_motor/model.py": {
+    "lines": 185,
+    "nonblank": 167,
+    "code": 155
+   },
+   "clarity/dc_motor/shield.py": {
+    "lines": 137,
+    "nonblank": 118,
+    "code": 107
+   },
+   "clarity/dc_motor/shield_factory.py": {
+    "lines": 5,
+    "nonblank": 5,
+    "code": 5
+   },
+   "clarity/dc_motor/taylor.py": {
+    "lines": 132,
+    "nonblank": 117,
+    "code": 109
+   },
+   "clarity/dc_motor/taylor_recovery.py": {
+    "lines": 197,
+    "nonblank": 162,
+    "code": 158
+   },
+   "clarity/design.py": {
+    "lines": 52,
+    "nonblank": 43,
+    "code": 43
+   },
+   "clarity/initialization/sysml_teacher.py": {
+    "lines": 362,
+    "nonblank": 319,
+    "code": 313
+   },
+   "clarity/numpy_backend/core.py": {
+    "lines": 540,
+    "nonblank": 490,
+    "code": 484
+   },
+   "clarity/numpy_backend/faithful.py": {
+    "lines": 257,
+    "nonblank": 233,
+    "code": 229
+   },
+   "clarity/paths.py": {
+    "lines": 89,
+    "nonblank": 71,
+    "code": 71
+   },
+   "clarity/pendulum/experiment_policy.py": {
+    "lines": 54,
+    "nonblank": 43,
+    "code": 43
+   },
+   "clarity/pendulum/kf_envelope.py": {
+    "lines": 267,
+    "nonblank": 223,
+    "code": 208
+   },
+   "clarity/pendulum/lipschitz_shield.py": {
+    "lines": 318,
+    "nonblank": 276,
+    "code": 274
+   },
+   "clarity/pendulum/observation_scales.py": {
+    "lines": 8,
+    "nonblank": 6,
+    "code": 6
+   },
+   "clarity/pendulum/recoverability.py": {
+    "lines": 328,
+    "nonblank": 262,
+    "code": 254
+   },
+   "clarity/pendulum/residual_detector.py": {
+    "lines": 53,
+    "nonblank": 43,
+    "code": 43
+   },
+   "clarity/prepared_devices/buck_kf_model.py": {
+    "lines": 25,
+    "nonblank": 23,
+    "code": 23
+   },
+   "clarity/prepared_devices/buck_taylor_recovery.py": {
+    "lines": 200,
+    "nonblank": 166,
+    "code": 162
+   },
+   "clarity/prepared_devices/models.py": {
+    "lines": 195,
+    "nonblank": 178,
+    "code": 170
+   },
+   "clarity/prepared_devices/shield.py": {
+    "lines": 91,
+    "nonblank": 79,
+    "code": 77
+   },
+   "clarity/prepared_devices/tanks_plant.py": {
+    "lines": 166,
+    "nonblank": 145,
+    "code": 145
+   },
+   "clarity/prepared_devices/tanks_taylor_recovery.py": {
+    "lines": 198,
+    "nonblank": 175,
+    "code": 167
+   },
+   "clarity/prepared_devices/timing.py": {
+    "lines": 31,
+    "nonblank": 27,
+    "code": 27
+   },
+   "clarity/taylor_lookup/__init__.py": {
+    "lines": 1,
+    "nonblank": 1,
+    "code": 1
+   },
+   "clarity/taylor_lookup/adapters.py": {
+    "lines": 311,
+    "nonblank": 305,
+    "code": 294
+   },
+   "clarity/taylor_lookup/common.py": {
+    "lines": 58,
+    "nonblank": 54,
+    "code": 52
+   },
+   "clarity/taylor_lookup/lookup.py": {
+    "lines": 61,
+    "nonblank": 58,
+    "code": 57
+   },
+   "clarity/taylor_lookup/recovery_region.py": {
+    "lines": 121,
+    "nonblank": 103,
+    "code": 103
+   },
+   "clarity/taylor_lookup/taylor_rate.py": {
+    "lines": 37,
+    "nonblank": 33,
+    "code": 33
+   },
+   "clarity/verification/fast_rational.py": {
+    "lines": 83,
+    "nonblank": 76,
+    "code": 75
+   },
+   "clarity/verification/honest_score.py": {
+    "lines": 263,
+    "nonblank": 225,
+    "code": 219
+   },
+   "clarity/verification/kf_certificate_replay.py": {
+    "lines": 111,
+    "nonblank": 101,
+    "code": 97
+   },
+   "clarity/verification/kf_checked_runtime.py": {
+    "lines": 361,
+    "nonblank": 347,
+    "code": 331
+   },
+   "clarity/verification/kf_config.py": {
+    "lines": 61,
+    "nonblank": 52,
+    "code": 50
+   },
+   "clarity/verification/kf_dispatch.py": {
+    "lines": 77,
+    "nonblank": 63,
+    "code": 63
+   },
+   "clarity/verification/kf_endpoint.py": {
+    "lines": 177,
+    "nonblank": 144,
+    "code": 142
+   },
+   "clarity/verification/kf_models.py": {
+    "lines": 349,
+    "nonblank": 323,
+    "code": 323
+   },
+   "clarity/verification/kf_protocol.py": {
+    "lines": 149,
+    "nonblank": 129,
+    "code": 129
+   },
+   "clarity/verification/kf_repair.py": {
+    "lines": 233,
+    "nonblank": 215,
+    "code": 203
+   },
+   "clarity/verification/kf_synthesis.py": {
+    "lines": 256,
+    "nonblank": 218,
+    "code": 213
+   },
+   "clarity/verification/kf_validated_flow.py": {
+    "lines": 89,
+    "nonblank": 72,
+    "code": 72
+   },
+   "clarity/verification/linear_actuator.py": {
+    "lines": 8,
+    "nonblank": 6,
+    "code": 6
+   },
+   "clarity/verification/linear_attacks.py": {
+    "lines": 211,
+    "nonblank": 189,
+    "code": 184
+   },
+   "clarity/verification/linear_binding.py": {
+    "lines": 201,
+    "nonblank": 187,
+    "code": 180
+   },
+   "clarity/verification/linear_block.py": {
+    "lines": 61,
+    "nonblank": 52,
+    "code": 52
+   },
+   "clarity/verification/linear_bounds.py": {
+    "lines": 332,
+    "nonblank": 302,
+    "code": 295
+   },
+   "clarity/verification/linear_check.py": {
+    "lines": 113,
+    "nonblank": 108,
+    "code": 108
+   },
+   "clarity/verification/linear_contract.py": {
+    "lines": 210,
+    "nonblank": 191,
+    "code": 191
+   },
+   "clarity/verification/linear_enclosure.py": {
+    "lines": 186,
+    "nonblank": 173,
+    "code": 171
+   },
+   "clarity/verification/linear_execution_check.py": {
+    "lines": 148,
+    "nonblank": 137,
+    "code": 123
+   },
+   "clarity/verification/linear_factory.py": {
+    "lines": 116,
+    "nonblank": 110,
+    "code": 108
+   },
+   "clarity/verification/linear_kf.py": {
+    "lines": 144,
+    "nonblank": 130,
+    "code": 129
+   },
+   "clarity/verification/linear_limits.py": {
+    "lines": 41,
+    "nonblank": 37,
+    "code": 37
+   },
+   "clarity/verification/linear_live.py": {
+    "lines": 29,
+    "nonblank": 21,
+    "code": 21
+   },
+   "clarity/verification/linear_policy.py": {
+    "lines": 153,
+    "nonblank": 144,
+    "code": 141
+   },
+   "clarity/verification/linear_sensor.py": {
+    "lines": 329,
+    "nonblank": 310,
+    "code": 297
+   },
+   "clarity/verification/linear_spec.py": {
+    "lines": 778,
+    "nonblank": 694,
+    "code": 671
+   },
+   "clarity/verification/parallel.py": {
+    "lines": 31,
+    "nonblank": 23,
+    "code": 23
+   },
+   "clarity/verification/prepared_events.py": {
+    "lines": 7,
+    "nonblank": 5,
+    "code": 5
+   },
+   "clarity/verification/taylor_box.py": {
+    "lines": 80,
+    "nonblank": 70,
+    "code": 70
+   },
+   "clarity/workers.py": {
+    "lines": 34,
+    "nonblank": 26,
+    "code": 26
+   },
+   "fastq.py": {
+    "lines": 50,
+    "nonblank": 43,
+    "code": 43
+   },
+   "rl/continuous_spec.py": {
+    "lines": 256,
+    "nonblank": 223,
+    "code": 223
+   },
+   "sysml-models/sysml_validation.py": {
+    "lines": 58,
+    "nonblank": 50,
+    "code": 50
+   },
+   "tools/dstl/src/clarity_dstl/__init__.py": {
+    "lines": 0,
+    "nonblank": 0,
+    "code": 0
+   },
+   "tools/dstl/src/clarity_dstl/bindings/__init__.py": {
+    "lines": 21,
+    "nonblank": 17,
+    "code": 16
+   },
+   "tools/dstl/src/clarity_dstl/bindings/common.py": {
+    "lines": 54,
+    "nonblank": 46,
+    "code": 46
+   },
+   "tools/dstl/src/clarity_dstl/contracts.py": {
+    "lines": 102,
+    "nonblank": 91,
+    "code": 78
+   },
+   "tools/dstl/src/clarity_dstl/emit.py": {
+    "lines": 86,
+    "nonblank": 76,
+    "code": 71
+   },
+   "tools/dstl/src/clarity_dstl/monitor.py": {
+    "lines": 252,
+    "nonblank": 230,
+    "code": 222
+   },
+   "tools/dstl/src/clarity_dstl/parse.py": {
+    "lines": 195,
+    "nonblank": 191,
+    "code": 190
+   },
+   "tools/dstl/src/clarity_dstl/smv.py": {
+    "lines": 116,
+    "nonblank": 102,
+    "code": 102
+   },
+   "tools/evaluate_repaired_kf_shields.py": {
+    "lines": 497,
+    "nonblank": 436,
+    "code": 430
+   },
+   "tools/prove_kf_shields.py": {
+    "lines": 132,
+    "nonblank": 124,
+    "code": 122
+   },
+   "tools/repair_kf_shields.py": {
+    "lines": 43,
+    "nonblank": 34,
+    "code": 34
+   }
+  },
+  "lines": 17969,
+  "code": 15598
+ },
+ "tanks": {
+  "files": {
+   "case-b/attacks/attack_spec.py": {
+    "lines": 61,
+    "nonblank": 50,
+    "code": 50
+   },
+   "case-b/casebpaths.py": {
+    "lines": 41,
+    "nonblank": 33,
+    "code": 33
+   },
+   "case-b/certificate/ekf_caseb.py": {
+    "lines": 78,
+    "nonblank": 66,
+    "code": 64
+   },
+   "case-b/certificate/ekf_runtime_proof.py": {
+    "lines": 40,
+    "nonblank": 35,
+    "code": 35
+   },
+   "case-b/certificate/tanks_caseb.py": {
+    "lines": 82,
+    "nonblank": 66,
+    "code": 66
+   },
+   "case-b/certificate/tanks_certificate.py": {
+    "lines": 140,
+    "nonblank": 130,
+    "code": 127
+   },
+   "case-b/certificate/tanks_table_check.py": {
+    "lines": 228,
+    "nonblank": 198,
+    "code": 194
+   },
+   "case-b/proof/case_b_proof/algebra.py": {
+    "lines": 112,
+    "nonblank": 80,
+    "code": 80
+   },
+   "case-b/proof/case_b_proof/runner.py": {
+    "lines": 45,
+    "nonblank": 43,
+    "code": 43
+   },
+   "case-b/proof/case_b_proof/runtime_order.py": {
+    "lines": 214,
+    "nonblank": 200,
+    "code": 199
+   },
+   "case-b/tables/build_tanks_table.py": {
+    "lines": 159,
+    "nonblank": 138,
+    "code": 138
+   },
+   "clarity/continuous_hold.py": {
+    "lines": 62,
+    "nonblank": 51,
+    "code": 50
+   },
+   "clarity/cstr/model.py": {
+    "lines": 170,
+    "nonblank": 154,
+    "code": 147
+   },
+   "clarity/cstr/shield.py": {
+    "lines": 230,
+    "nonblank": 195,
+    "code": 185
+   },
+   "clarity/cstr/taylor_recovery.py": {
+    "lines": 356,
+    "nonblank": 307,
+    "code": 294
+   },
+   "clarity/cstr/verification.py": {
+    "lines": 33,
+    "nonblank": 29,
+    "code": 28
+   },
+   "clarity/dc_motor/bridge.py": {
+    "lines": 19,
+    "nonblank": 16,
+    "code": 14
+   },
+   "clarity/dc_motor/model.py": {
+    "lines": 185,
+    "nonblank": 167,
+    "code": 155
+   },
+   "clarity/dc_motor/shield.py": {
+    "lines": 137,
+    "nonblank": 118,
+    "code": 107
+   },
+   "clarity/dc_motor/taylor.py": {
+    "lines": 132,
+    "nonblank": 117,
+    "code": 109
+   },
+   "clarity/dc_motor/taylor_recovery.py": {
+    "lines": 197,
+    "nonblank": 162,
+    "code": 158
+   },
+   "clarity/design.py": {
+    "lines": 52,
+    "nonblank": 43,
+    "code": 43
+   },
+   "clarity/initialization/sysml_teacher.py": {
+    "lines": 362,
+    "nonblank": 319,
+    "code": 313
+   },
+   "clarity/numpy_backend/core.py": {
+    "lines": 540,
+    "nonblank": 490,
+    "code": 484
+   },
+   "clarity/numpy_backend/faithful.py": {
+    "lines": 257,
+    "nonblank": 233,
+    "code": 229
+   },
+   "clarity/paths.py": {
+    "lines": 89,
+    "nonblank": 71,
+    "code": 71
+   },
+   "clarity/pendulum/lipschitz_shield.py": {
+    "lines": 318,
+    "nonblank": 276,
+    "code": 274
+   },
+   "clarity/pendulum/recoverability.py": {
+    "lines": 328,
+    "nonblank": 262,
+    "code": 254
+   },
+   "clarity/pendulum/residual_detector.py": {
+    "lines": 53,
+    "nonblank": 43,
+    "code": 43
+   },
+   "clarity/prepared_devices/buck_taylor_recovery.py": {
+    "lines": 200,
+    "nonblank": 166,
+    "code": 162
+   },
+   "clarity/prepared_devices/models.py": {
+    "lines": 195,
+    "nonblank": 178,
+    "code": 170
+   },
+   "clarity/prepared_devices/shield.py": {
+    "lines": 91,
+    "nonblank": 79,
+    "code": 77
+   },
+   "clarity/prepared_devices/tanks_plant.py": {
+    "lines": 166,
+    "nonblank": 145,
+    "code": 145
+   },
+   "clarity/prepared_devices/tanks_taylor_recovery.py": {
+    "lines": 198,
+    "nonblank": 175,
+    "code": 167
+   },
+   "clarity/prepared_devices/timing.py": {
+    "lines": 31,
+    "nonblank": 27,
+    "code": 27
+   },
+   "clarity/taylor_lookup/__init__.py": {
+    "lines": 1,
+    "nonblank": 1,
+    "code": 1
+   },
+   "clarity/taylor_lookup/adapters.py": {
+    "lines": 311,
+    "nonblank": 305,
+    "code": 294
+   },
+   "clarity/taylor_lookup/common.py": {
+    "lines": 58,
+    "nonblank": 54,
+    "code": 52
+   },
+   "clarity/taylor_lookup/lookup.py": {
+    "lines": 61,
+    "nonblank": 58,
+    "code": 57
+   },
+   "clarity/taylor_lookup/recovery_region.py": {
+    "lines": 121,
+    "nonblank": 103,
+    "code": 103
+   },
+   "clarity/taylor_lookup/taylor_rate.py": {
+    "lines": 37,
+    "nonblank": 33,
+    "code": 33
+   },
+   "clarity/verification/ekf_model.py": {
+    "lines": 182,
+    "nonblank": 158,
+    "code": 155
+   },
+   "clarity/verification/ekf_radius.py": {
+    "lines": 1043,
+    "nonblank": 946,
+    "code": 935
+   },
+   "clarity/verification/ekf_runtime.py": {
+    "lines": 315,
+    "nonblank": 274,
+    "code": 272
+   },
+   "clarity/verification/honest_score.py": {
+    "lines": 263,
+    "nonblank": 225,
+    "code": 219
+   },
+   "clarity/verification/kf_certificate_replay.py": {
+    "lines": 111,
+    "nonblank": 101,
+    "code": 97
+   },
+   "clarity/verification/kf_config.py": {
+    "lines": 61,
+    "nonblank": 52,
+    "code": 50
+   },
+   "clarity/verification/kf_endpoint.py": {
+    "lines": 177,
+    "nonblank": 144,
+    "code": 142
+   },
+   "clarity/verification/kf_protocol.py": {
+    "lines": 149,
+    "nonblank": 129,
+    "code": 129
+   },
+   "clarity/verification/kf_validated_flow.py": {
+    "lines": 89,
+    "nonblank": 72,
+    "code": 72
+   },
+   "clarity/verification/linear_actuator.py": {
+    "lines": 8,
+    "nonblank": 6,
+    "code": 6
+   },
+   "clarity/verification/linear_binding.py": {
+    "lines": 201,
+    "nonblank": 187,
+    "code": 180
+   },
+   "clarity/verification/linear_bounds.py": {
+    "lines": 332,
+    "nonblank": 302,
+    "code": 295
+   },
+   "clarity/verification/linear_check.py": {
+    "lines": 113,
+    "nonblank": 108,
+    "code": 108
+   },
+   "clarity/verification/linear_contract.py": {
+    "lines": 210,
+    "nonblank": 191,
+    "code": 191
+   },
+   "clarity/verification/linear_execution_check.py": {
+    "lines": 148,
+    "nonblank": 137,
+    "code": 123
+   },
+   "clarity/verification/linear_kf.py": {
+    "lines": 144,
+    "nonblank": 130,
+    "code": 129
+   },
+   "clarity/verification/linear_limits.py": {
+    "lines": 41,
+    "nonblank": 37,
+    "code": 37
+   },
+   "clarity/verification/linear_policy.py": {
+    "lines": 153,
+    "nonblank": 144,
+    "code": 141
+   },
+   "clarity/verification/linear_sensor.py": {
+    "lines": 329,
+    "nonblank": 310,
+    "code": 297
+   },
+   "clarity/verification/linear_spec.py": {
+    "lines": 778,
+    "nonblank": 694,
+    "code": 671
+   },
+   "clarity/workers.py": {
+    "lines": 34,
+    "nonblank": 26,
+    "code": 26
+   },
+   "fastq.py": {
+    "lines": 50,
+    "nonblank": 43,
+    "code": 43
+   },
+   "rl/continuous_spec.py": {
+    "lines": 256,
+    "nonblank": 223,
+    "code": 223
+   },
+   "sysml-models/sysml_validation.py": {
+    "lines": 58,
+    "nonblank": 50,
+    "code": 50
+   },
+   "tools/dstl/src/clarity_dstl/__init__.py": {
+    "lines": 0,
+    "nonblank": 0,
+    "code": 0
+   },
+   "tools/dstl/src/clarity_dstl/bindings/__init__.py": {
+    "lines": 21,
+    "nonblank": 17,
+    "code": 16
+   },
+   "tools/dstl/src/clarity_dstl/bindings/common.py": {
+    "lines": 54,
+    "nonblank": 46,
+    "code": 46
+   },
+   "tools/dstl/src/clarity_dstl/contracts.py": {
+    "lines": 102,
+    "nonblank": 91,
+    "code": 78
+   },
+   "tools/dstl/src/clarity_dstl/emit.py": {
+    "lines": 86,
+    "nonblank": 76,
+    "code": 71
+   },
+   "tools/dstl/src/clarity_dstl/monitor.py": {
+    "lines": 252,
+    "nonblank": 230,
+    "code": 222
+   },
+   "tools/dstl/src/clarity_dstl/parse.py": {
+    "lines": 195,
+    "nonblank": 191,
+    "code": 190
+   },
+   "tools/dstl/src/clarity_dstl/smv.py": {
+    "lines": 116,
+    "nonblank": 102,
+    "code": 102
+   },
+   "tools/prove_kf_shields.py": {
+    "lines": 132,
+    "nonblank": 124,
+    "code": 122
+   }
+  },
+  "lines": 12393,
+  "code": 10713
+ },
+ "reactor": {
+  "files": {
+   "case-b/attacks/attack_spec.py": {
+    "lines": 61,
+    "nonblank": 50,
+    "code": 50
+   },
+   "case-b/casebpaths.py": {
+    "lines": 41,
+    "nonblank": 33,
+    "code": 33
+   },
+   "case-b/certificate/ekf_caseb.py": {
+    "lines": 78,
+    "nonblank": 66,
+    "code": 64
+   },
+   "case-b/certificate/ekf_runtime_proof.py": {
+    "lines": 40,
+    "nonblank": 35,
+    "code": 35
+   },
+   "case-b/certificate/reactor_caseb.py": {
+    "lines": 128,
+    "nonblank": 104,
+    "code": 103
+   },
+   "case-b/certificate/reactor_certificate.py": {
+    "lines": 145,
+    "nonblank": 135,
+    "code": 128
+   },
+   "case-b/certificate/reactor_table_check.py": {
+    "lines": 243,
+    "nonblank": 211,
+    "code": 190
+   },
+   "case-b/proof/case_b_proof/algebra.py": {
+    "lines": 112,
+    "nonblank": 80,
+    "code": 80
+   },
+   "case-b/proof/case_b_proof/runner.py": {
+    "lines": 45,
+    "nonblank": 43,
+    "code": 43
+   },
+   "case-b/proof/case_b_proof/runtime_order.py": {
+    "lines": 214,
+    "nonblank": 200,
+    "code": 199
+   },
+   "case-b/tables/build_reactor_table.py": {
+    "lines": 200,
+    "nonblank": 180,
+    "code": 176
+   },
+   "clarity/continuous_hold.py": {
+    "lines": 62,
+    "nonblank": 51,
+    "code": 50
+   },
+   "clarity/cstr/model.py": {
+    "lines": 170,
+    "nonblank": 154,
+    "code": 147
+   },
+   "clarity/cstr/reactor_exact.py": {
+    "lines": 92,
+    "nonblank": 78,
+    "code": 78
+   },
+   "clarity/cstr/shield.py": {
+    "lines": 230,
+    "nonblank": 195,
+    "code": 185
+   },
+   "clarity/cstr/taylor_recovery.py": {
+    "lines": 356,
+    "nonblank": 307,
+    "code": 294
+   },
+   "clarity/cstr/verification.py": {
+    "lines": 33,
+    "nonblank": 29,
+    "code": 28
+   },
+   "clarity/dc_motor/bridge.py": {
+    "lines": 19,
+    "nonblank": 16,
+    "code": 14
+   },
+   "clarity/dc_motor/model.py": {
+    "lines": 185,
+    "nonblank": 167,
+    "code": 155
+   },
+   "clarity/dc_motor/shield.py": {
+    "lines": 137,
+    "nonblank": 118,
+    "code": 107
+   },
+   "clarity/dc_motor/taylor.py": {
+    "lines": 132,
+    "nonblank": 117,
+    "code": 109
+   },
+   "clarity/dc_motor/taylor_recovery.py": {
+    "lines": 197,
+    "nonblank": 162,
+    "code": 158
+   },
+   "clarity/design.py": {
+    "lines": 52,
+    "nonblank": 43,
+    "code": 43
+   },
+   "clarity/initialization/sysml_teacher.py": {
+    "lines": 362,
+    "nonblank": 319,
+    "code": 313
+   },
+   "clarity/numpy_backend/core.py": {
+    "lines": 540,
+    "nonblank": 490,
+    "code": 484
+   },
+   "clarity/numpy_backend/faithful.py": {
+    "lines": 257,
+    "nonblank": 233,
+    "code": 229
+   },
+   "clarity/paths.py": {
+    "lines": 89,
+    "nonblank": 71,
+    "code": 71
+   },
+   "clarity/pendulum/lipschitz_shield.py": {
+    "lines": 318,
+    "nonblank": 276,
+    "code": 274
+   },
+   "clarity/pendulum/recoverability.py": {
+    "lines": 328,
+    "nonblank": 262,
+    "code": 254
+   },
+   "clarity/pendulum/residual_detector.py": {
+    "lines": 53,
+    "nonblank": 43,
+    "code": 43
+   },
+   "clarity/prepared_devices/buck_taylor_recovery.py": {
+    "lines": 200,
+    "nonblank": 166,
+    "code": 162
+   },
+   "clarity/prepared_devices/models.py": {
+    "lines": 195,
+    "nonblank": 178,
+    "code": 170
+   },
+   "clarity/prepared_devices/shield.py": {
+    "lines": 91,
+    "nonblank": 79,
+    "code": 77
+   },
+   "clarity/prepared_devices/tanks_plant.py": {
+    "lines": 166,
+    "nonblank": 145,
+    "code": 145
+   },
+   "clarity/prepared_devices/tanks_taylor_recovery.py": {
+    "lines": 198,
+    "nonblank": 175,
+    "code": 167
+   },
+   "clarity/prepared_devices/timing.py": {
+    "lines": 31,
+    "nonblank": 27,
+    "code": 27
+   },
+   "clarity/taylor_lookup/__init__.py": {
+    "lines": 1,
+    "nonblank": 1,
+    "code": 1
+   },
+   "clarity/taylor_lookup/adapters.py": {
+    "lines": 311,
+    "nonblank": 305,
+    "code": 294
+   },
+   "clarity/taylor_lookup/common.py": {
+    "lines": 58,
+    "nonblank": 54,
+    "code": 52
+   },
+   "clarity/taylor_lookup/lookup.py": {
+    "lines": 61,
+    "nonblank": 58,
+    "code": 57
+   },
+   "clarity/taylor_lookup/recovery_region.py": {
+    "lines": 121,
+    "nonblank": 103,
+    "code": 103
+   },
+   "clarity/taylor_lookup/taylor_rate.py": {
+    "lines": 37,
+    "nonblank": 33,
+    "code": 33
+   },
+   "clarity/verification/ekf_model.py": {
+    "lines": 182,
+    "nonblank": 158,
+    "code": 155
+   },
+   "clarity/verification/ekf_radius.py": {
+    "lines": 1043,
+    "nonblank": 946,
+    "code": 935
+   },
+   "clarity/verification/ekf_runtime.py": {
+    "lines": 315,
+    "nonblank": 274,
+    "code": 272
+   },
+   "clarity/verification/honest_score.py": {
+    "lines": 263,
+    "nonblank": 225,
+    "code": 219
+   },
+   "clarity/verification/kf_certificate_replay.py": {
+    "lines": 111,
+    "nonblank": 101,
+    "code": 97
+   },
+   "clarity/verification/kf_config.py": {
+    "lines": 61,
+    "nonblank": 52,
+    "code": 50
+   },
+   "clarity/verification/kf_endpoint.py": {
+    "lines": 177,
+    "nonblank": 144,
+    "code": 142
+   },
+   "clarity/verification/kf_protocol.py": {
+    "lines": 149,
+    "nonblank": 129,
+    "code": 129
+   },
+   "clarity/verification/kf_validated_flow.py": {
+    "lines": 89,
+    "nonblank": 72,
+    "code": 72
+   },
+   "clarity/verification/linear_actuator.py": {
+    "lines": 8,
+    "nonblank": 6,
+    "code": 6
+   },
+   "clarity/verification/linear_binding.py": {
+    "lines": 201,
+    "nonblank": 187,
+    "code": 180
+   },
+   "clarity/verification/linear_bounds.py": {
+    "lines": 332,
+    "nonblank": 302,
+    "code": 295
+   },
+   "clarity/verification/linear_check.py": {
+    "lines": 113,
+    "nonblank": 108,
+    "code": 108
+   },
+   "clarity/verification/linear_contract.py": {
+    "lines": 210,
+    "nonblank": 191,
+    "code": 191
+   },
+   "clarity/verification/linear_execution_check.py": {
+    "lines": 148,
+    "nonblank": 137,
+    "code": 123
+   },
+   "clarity/verification/linear_kf.py": {
+    "lines": 144,
+    "nonblank": 130,
+    "code": 129
+   },
+   "clarity/verification/linear_limits.py": {
+    "lines": 41,
+    "nonblank": 37,
+    "code": 37
+   },
+   "clarity/verification/linear_policy.py": {
+    "lines": 153,
+    "nonblank": 144,
+    "code": 141
+   },
+   "clarity/verification/linear_sensor.py": {
+    "lines": 329,
+    "nonblank": 310,
+    "code": 297
+   },
+   "clarity/verification/linear_spec.py": {
+    "lines": 778,
+    "nonblank": 694,
+    "code": 671
+   },
+   "clarity/workers.py": {
+    "lines": 34,
+    "nonblank": 26,
+    "code": 26
+   },
+   "fastq.py": {
+    "lines": 50,
+    "nonblank": 43,
+    "code": 43
+   },
+   "rl/continuous_spec.py": {
+    "lines": 256,
+    "nonblank": 223,
+    "code": 223
+   },
+   "sysml-models/sysml_validation.py": {
+    "lines": 58,
+    "nonblank": 50,
+    "code": 50
+   },
+   "tools/dstl/src/clarity_dstl/__init__.py": {
+    "lines": 0,
+    "nonblank": 0,
+    "code": 0
+   },
+   "tools/dstl/src/clarity_dstl/bindings/__init__.py": {
+    "lines": 21,
+    "nonblank": 17,
+    "code": 16
+   },
+   "tools/dstl/src/clarity_dstl/bindings/common.py": {
+    "lines": 54,
+    "nonblank": 46,
+    "code": 46
+   },
+   "tools/dstl/src/clarity_dstl/contracts.py": {
+    "lines": 102,
+    "nonblank": 91,
+    "code": 78
+   },
+   "tools/dstl/src/clarity_dstl/emit.py": {
+    "lines": 86,
+    "nonblank": 76,
+    "code": 71
+   },
+   "tools/dstl/src/clarity_dstl/monitor.py": {
+    "lines": 252,
+    "nonblank": 230,
+    "code": 222
+   },
+   "tools/dstl/src/clarity_dstl/parse.py": {
+    "lines": 195,
+    "nonblank": 191,
+    "code": 190
+   },
+   "tools/dstl/src/clarity_dstl/smv.py": {
+    "lines": 116,
+    "nonblank": 102,
+    "code": 102
+   },
+   "tools/prove_kf_shields.py": {
+    "lines": 132,
+    "nonblank": 124,
+    "code": 122
+   }
+  },
+  "lines": 12592,
+  "code": 10863
+ },
+ "all (union)": {
+  "lines": 21105,
+  "code": 18309,
+  "files": 135
+ },
+ "method": "Lines of code of the Case B certification method, counted as\ntools/paper_tables.py counts the base pipeline (lines, non-blank, code lines):\nthe static import closure of the certificate chain's entry points (every import\nstatement in every file, function-level ones included, resolved on the project\npath and followed), the project's own files only, minus the base pipeline's\nshared infrastructure (paper_tables.SHARED). Tests and experiment programs\n(attackers, battery runners) are not entry points. The result: the closure, per file, and the\nsame files grouped by role (the role of each file is given by the rules in role() below).\nPaths are relative to the repository.\ncount() computes both from the current files; the results stage (results_payload.py) calls it on\nevery run and writes them into the results folder."
+}

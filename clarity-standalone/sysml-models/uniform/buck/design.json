@@ -1,0 +1,226 @@
+{
+ "schema": "clarity.model-design.v1",
+ "model": "buck",
+ "about": "Design choices for this model (not model facts): read by the pipeline and Case B; model facts stay in model.sysml. Expressions are exact rationals over the model's sensor.* and plant.* attributes, h (the hold period) and root12 = sqrt(1/12) in binary64.",
+ "kf": {
+  "note": "As the motor (2026-11-16), but in physical units as the pendulum: the buck reports amperes and volts, and the support recurrence needs the KF to observe its own coordinates (C = I). Measurement weights: each sensor's SysML reading error as a uniform error, std = step/sqrt(12) (current: step = 2*precision; voltage: step = one ADC count). Process weight: the smallest weight on the motor's grid whose offline gain passes the convergence test, found by search. support_suffix: the window length of the support linear programs the pipeline solves (proposals; the bundle step checks each bound exactly).",
+  "values": {
+   "weight": "1/100000",
+   "current_std": "2*sensor.currentPrecisionAmperes*root12",
+   "voltage_std": "sensor.outputVoltageResolutionVolts*root12"
+  },
+  "measurements": [
+   [
+    "current",
+    "inductorCurrentAmperes"
+   ],
+   [
+    "voltage",
+    "outputVoltageVolts"
+   ]
+  ],
+  "coordinates": null,
+  "noise": {
+   "KalmanProcessNoise": {
+    "units": [
+     "current",
+     "voltage"
+    ],
+    "rows": [
+     {
+      "current": "weight"
+     },
+     {
+      "voltage": "weight"
+     }
+    ]
+   },
+   "KalmanMeasurementNoise": {
+    "units": [
+     "current",
+     "voltage"
+    ],
+    "rows": [
+     {
+      "current": "current_std"
+     },
+     {
+      "voltage": "voltage_std"
+     }
+    ]
+   },
+   "KalmanInitialNoise": {
+    "units": [
+     "current",
+     "voltage"
+    ],
+    "rows": [
+     {
+      "current": "current_std"
+     },
+     {
+      "voltage": "voltage_std"
+     }
+    ]
+   }
+  },
+  "support_suffix": 96
+ },
+ "cusum": {
+  "note": "CUSUM g = max(0, g + r'S^-1 r - drift), alarm when g > threshold. drift = drift_margin x a proven upper bound on every honest score r'S^-1 r of the KF (clarity/verification/honest_score.py); direction_grid: the resolution (a power of two) of the direction grid on the cube's faces that bound uses (tightness only, the bound is proven for any).",
+  "threshold": 1e-09,
+  "drift_margin": 1.1,
+  "direction_grid": 8192
+ },
+ "training": {
+  "note": "Training settings (design): the reward, the PPO recipe and schedule, and the pretraining settings. seed_stream: the model's index in the random-number streams of training and evaluation (keeps each model's streams distinct).",
+  "reward": {
+   "trackingScaleVolts": 6.0,
+   "completionReward": 1.0,
+   "safetyFailureReward": -10.0,
+   "safetyRefusalReward": -1.0
+  },
+  "ppo": {
+   "recipe": {
+    "policy": {
+     "obs_dim": 4,
+     "action_dim": 1,
+     "hidden_sizes": [
+      64,
+      64
+     ],
+     "critic_obs_dim": 4,
+     "critic_hidden_sizes": [
+      64,
+      64
+     ],
+     "initial_std": [
+      0.6
+     ],
+     "mean_transform": "identity",
+     "mean_scale": 1.0,
+     "anchor_matrix": null,
+     "log_std_bounds": [
+      -5.0,
+      1.0
+     ],
+     "dtype": "float32",
+     "action_coordinates": "prepared-device-state-tracking-dwell-time-tanh-action-v1",
+     "observation_coordinates": "adapter"
+    },
+    "settings": {
+     "family": "device",
+     "gamma": 0.9995,
+     "lam": 0.95,
+     "epochs": 4,
+     "minibatch_size": 256,
+     "clip": 0.2,
+     "entropy": 0.001,
+     "value_weight": 0.5,
+     "max_grad_norm": 0.5,
+     "adam_epsilon": 1e-08,
+     "target_kl": null
+    },
+    "metadata": {
+     "format": "clarity.prepared-device-policy.v1",
+     "model": "buck",
+     "coordinates": "prepared-device-state-tracking-dwell-time-tanh-action-v1",
+     "faithful_settings": {
+      "family": "device",
+      "gamma": 0.9995,
+      "lam": 0.95,
+      "epochs": 4,
+      "minibatch_size": 256,
+      "clip": 0.2,
+      "entropy": 0.001,
+      "value_weight": 0.5,
+      "max_grad_norm": 0.5,
+      "adam_epsilon": 1e-08,
+      "target_kl": null
+     }
+    }
+   },
+   "validation_cases": 30,
+   "selection": "default (runtime_adapters.selection_score)",
+   "episodes_per_update": 4,
+   "learning_rates": {
+    "actor": 0.0003,
+    "critic": 0.0003,
+    "std": 0.0003
+   },
+   "learning_rate_schedule": "constant",
+   "value_normalization": false
+  },
+  "pretraining": {
+   "epochs": 300,
+   "learning_rate": 0.001,
+   "learning_rate_schedule": "decay to 10% over the epochs",
+   "batch": 256,
+   "seed_offset": 80000,
+   "data_seeds": {
+    "train": 64101,
+    "validation": 85109
+   },
+   "minimum_stratum_examples": 16,
+   "teacher": {
+    "note": "The teacher's law and gains (clarity/initialization/sysml_teacher.py); the physics, the steady state, the tracked state, the safety bounds and the input range come from the SysML. Gains are per second unless time_unit_seconds is given; a gain may be an expression over SysML attributes written part.attribute.",
+    "law": "cascade",
+    "output_gain": 1500,
+    "inner_gain": 15000,
+    "inner_limit_fraction": 0.8
+   },
+   "sampling": {
+    "note": "Pretraining sampling (clarity/initialization/collectors.py): strata, counts and probe spreads, design choices. density multiplies every per-stratum point count; rollout_samples_per_stage x density samples are kept from each third of a rollout.",
+    "density": 10,
+    "rollout_samples_per_stage": 24,
+    "rollouts": {
+     "train": 24,
+     "validation": 12
+    },
+    "probe_bins": [
+     8,
+     8,
+     4
+    ],
+    "probes_per_stratum": 16,
+    "probe_attempts": 4000,
+    "settling_bins": [
+     4,
+     4
+    ],
+    "settling_per_stratum": 48,
+    "settling_tracked_fraction": 0.9,
+    "settling_driven_offset": 0.1
+   }
+  },
+  "seed_stream": 3
+ },
+ "tables": {
+  "note": "Shield table construction settings (design; recorded in the table manifest). strict_margin: how far a strict SysML bound (< or >) is moved inward for the table limits (clarity/taylor_lookup/table_inputs.py). hold_subdivisions: the pieces of each hold for the whole-hold control bound (clarity/taylor_lookup/prepare.py); safety_edges: the safety table grid edges per state over the model box;",
+  "recovery_grid": [
+   192,
+   192
+  ],
+  "box_lower": [
+   -0.6,
+   5.4
+  ],
+  "current_margin": 0.01,
+  "strict_margin": "1e-12",
+  "safety_edges": [65, 129],
+  "hold_subdivisions": 32
+ },
+ "case_b": {
+  "note": "Case B settings read by the pipeline stages (clarity/stages/case_b.py). initial_error_bound: the assumed bound on the estimator's initial error, the same input for every model, per state coordinate in physical units (ASSUMPTIONS.md 4.9). honest: the honest-run counts (SysML targets and random SysML starts) and the seed of the random starts (honest_episodes.py). certificate_runs: the certificate's evidence runs (compose_episode.py step 8: the default start, and random SysML starts drawn with seed). nuxmv_timeout_seconds: the time allowed for each nuXmv proof of the episode certificate.",
+  "initial_error_bound": "0.000001",
+  "honest": {
+   "targets": 1,
+   "starts": 245,
+   "seed": 20261115
+  },
+  "certificate_runs": {
+   "seed": 20261115
+  },
+  "nuxmv_timeout_seconds": 120
+ }
+}

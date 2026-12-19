@@ -1,0 +1,2 @@
+# Extra dependency of swat/compare.py, on top of the repository requirements.txt.
+pandas

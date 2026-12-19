@@ -1,0 +1,88 @@
+{
+  "name": "bootstrap",
+  "source_file": "fixture.sysml",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "step_duration_seconds": "0.1",
+  "nodes": [
+    {
+      "id": "theta",
+      "kind": "Signal",
+      "operands": [],
+      "value": null,
+      "unit": "rad",
+      "source_path": "system.plant.theta",
+      "role": "physical",
+      "tunable": false,
+      "scale": "1",
+      "lower": "0",
+      "upper": "0",
+      "source_requirement": ""
+    },
+    {
+      "id": "limit",
+      "kind": "Parameter",
+      "operands": [],
+      "value": "0.35",
+      "unit": "rad",
+      "source_path": "system.limit",
+      "role": "physical",
+      "tunable": true,
+      "scale": "1",
+      "lower": "0",
+      "upper": "0",
+      "source_requirement": ""
+    },
+    {
+      "id": "angle",
+      "kind": "Abs",
+      "operands": [
+        "theta"
+      ],
+      "value": null,
+      "unit": "rad",
+      "source_path": "",
+      "role": "physical",
+      "tunable": false,
+      "scale": "1",
+      "lower": "0",
+      "upper": "0",
+      "source_requirement": ""
+    },
+    {
+      "id": "balance",
+      "kind": "Le",
+      "operands": [
+        "angle",
+        "limit"
+      ],
+      "value": null,
+      "unit": "1",
+      "source_path": "",
+      "role": "physical",
+      "tunable": false,
+      "scale": "0.35",
+      "lower": "0",
+      "upper": "0",
+      "source_requirement": "balance"
+    },
+    {
+      "id": "safe",
+      "kind": "Always",
+      "operands": [
+        "balance"
+      ],
+      "value": null,
+      "unit": "1",
+      "source_path": "",
+      "role": "physical",
+      "tunable": false,
+      "scale": "1",
+      "lower": "0",
+      "upper": "0.2",
+      "source_requirement": ""
+    }
+  ],
+  "root": "safe",
+  "smoothing_sharpness": "10",
+  "schema_version": 1
+}

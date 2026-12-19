@@ -1,0 +1,211 @@
+{
+ "schema": "clarity.model-design.v1",
+ "model": "reactor",
+ "about": "Design choices for this model (not model facts): read by the pipeline and Case B; model facts stay in model.sysml.",
+ "training": {
+  "note": "Training settings (design): the reward, the PPO recipe and schedule, and the pretraining settings. seed_stream: the model's index in the random-number streams of training and evaluation (keeps each model's streams distinct).",
+  "reward": {
+   "concentrationScale": 10.0,
+   "completionReward": 1.0,
+   "safetyFailureReward": -10.0,
+   "safetyRefusalReward": -1.0,
+   "overridePenalty": 1e-06
+  },
+  "ppo": {
+   "recipe": {
+    "policy": {
+     "obs_dim": 4,
+     "action_dim": 1,
+     "hidden_sizes": [
+      256,
+      256
+     ],
+     "critic_obs_dim": 4,
+     "critic_hidden_sizes": [
+      256,
+      256
+     ],
+     "initial_std": [
+      0.6
+     ],
+     "mean_transform": "identity",
+     "mean_scale": 1.0,
+     "anchor_matrix": null,
+     "log_std_bounds": [
+      -5.0,
+      1.0
+     ],
+     "dtype": "float32",
+     "action_coordinates": "cstr_coolant_increment_tanh_latent_v1",
+     "observation_coordinates": "cstr_centered_tracking_v1"
+    },
+    "settings": {
+     "family": "continuous",
+     "gamma": 0.9995,
+     "lam": 0.999,
+     "epochs": 4,
+     "minibatch_size": null,
+     "clip": 0.2,
+     "entropy": 0.001,
+     "value_weight": 0.5,
+     "max_grad_norm": 0.5,
+     "adam_epsilon": 1e-08,
+     "target_kl": null
+    },
+    "metadata": {
+     "format": "clarity.cstr_policy.v1",
+     "action_coordinates": "cstr_coolant_increment_tanh_latent_v1",
+     "observation_coordinates": "cstr_centered_tracking_v1",
+     "model": "reactor",
+     "faithful_settings": {
+      "family": "continuous",
+      "gamma": 0.9995,
+      "lam": 0.999,
+      "epochs": 4,
+      "minibatch_size": null,
+      "clip": 0.2,
+      "entropy": 0.001,
+      "value_weight": 0.5,
+      "max_grad_norm": 0.5,
+      "adam_epsilon": 1e-08,
+      "target_kl": null
+     }
+    }
+   },
+   "validation_cases": 30,
+   "selection": "default (runtime_adapters.selection_score)",
+   "episodes_per_update": 4,
+   "learning_rates": {
+    "actor": 1e-05,
+    "critic": 1e-05,
+    "std": 1e-05
+   },
+   "learning_rate_schedule": "constant",
+   "value_normalization": true
+  },
+  "pretraining": {
+   "epochs": 200,
+   "learning_rate": 0.001,
+   "learning_rate_schedule": "constant",
+   "batch": 256,
+   "seed_offset": 90000,
+   "data_seeds": {
+    "train": 73101,
+    "validation": 94109
+   },
+   "minimum_stratum_examples": 8,
+   "teacher": {
+    "note": "The teacher's law and gains (clarity/initialization/sysml_teacher.py); the physics, the steady state, the tracked state, the safety bounds and the input range come from the SysML. Gains are per second unless time_unit_seconds is given; a gain may be an expression over SysML attributes written part.attribute.",
+    "law": "cascade",
+    "output_gain": "2*plant.flowCubicMetersPerHour/plant.volumeCubicMeters",
+    "inner_gain": 8,
+    "time_unit_seconds": "plant.secondsPerHour",
+    "feedforward": true
+   },
+   "sampling": {
+    "note": "Pretraining sampling (clarity/initialization/collectors.py): strata, counts and probe spreads, design choices. density multiplies every per-stratum point count; rollout_samples_per_stage x density samples are kept from each third of a rollout.",
+    "density": 10,
+    "rollout_samples_per_stage": 24,
+    "target_bins": 12,
+    "rollout_repetitions": {
+     "train": 3,
+     "validation": 1
+    },
+    "probes_per_bin_sign": 96,
+    "probe_attempts": 1000,
+    "probe_concentration_offset": [
+     0.02,
+     0.5
+    ],
+    "probe_temperature_kelvin": 3
+   }
+  },
+  "seed_stream": 1
+ },
+ "case_b": {
+  "note": "The sensor-attack (Case B) design for the three readings of the SysML sensor (concentration, temperature, second temperature; two truthful, case-b/attacks/attack-spec.json): case-b/certificate/reactor_caseb.py. band_pieces: the Picard piece counts per hold the reaction-invariant band tries in turn.",
+  "ekf": {
+   "note": "Fixed-gain EKF of the sensor-attack runtime (clarity/verification/ekf_model.py): prediction by prediction_pieces first-order pieces of the SysML balances; measurement noise R = p^2/measurement_variance_divisor per reading (p: half the SysML quantization step); process noise diag(process_noise_std^2) (concentration, temperature); the stationary filter gain at the steady state of the linearization value (target-midpoint: the midpoint of the SysML target range). radius_rounding: the step the computed radius hypotheses are rounded up to (the radius stage computes them: clarity/verification/ekf_radius.py). radius_windows: the window lengths (holds) of the radius linear programs; radius_cell_step: the cell size of the window starts over the recovery region. arithmetic_budget: the absolute bound on the binary64 rounding of one prediction or correction.",
+   "prediction_pieces": 64,
+   "measurement_variance_divisor": 3,
+   "radius_rounding": 0.01,
+   "process_noise_std": [
+    0.001,
+    0.05
+   ],
+   "linearization": "target-midpoint",
+   "radius_windows": [
+    10,
+    20,
+    30
+   ],
+   "radius_cell_step": [
+    0.25,
+    2.0
+   ]
+  },
+  "cusum": {
+   "note": "CUSUM g = max(0, g + r'S^-1 r - drift) over the readings' residuals, alarm when g > threshold. drift = drift_margin x a proven upper bound on every honest score r'S^-1 r of the EKF runtime (clarity/verification/ekf_radius.py: the honest windows with every reading truthful bound the residuals; the score's exact maximum over that box).",
+   "threshold": 1e-09,
+   "drift_margin": 1.1
+  },
+  "pipeline_note": "Case B settings read by the pipeline stages (clarity/stages/case_b.py). initial_error_bound: the assumed bound on the estimator's initial error, the same input for every model, per state coordinate in physical units (ASSUMPTIONS.md 4.9). honest: the honest-run counts (SysML targets and random SysML starts) and the seed of the random targets (reactor_honest.py: controller i draws with seed+i). certificate_runs: the certificate's evidence runs (reactor_certificate.py: honest at honest_targets, and per ramp [target, READING:rate] the reading forged by rate x (decision+1)).",
+  "initial_error_bound": "0.000001",
+  "honest": {
+   "targets": 24,
+   "seed": 20261118
+  },
+  "certificate_runs": {
+   "honest_targets": [
+    2.0,
+    3.5,
+    5.0,
+    6.5,
+    8.0
+   ],
+   "ramps": [
+    [
+     5.0,
+     "C:0.002"
+    ],
+    [
+     5.0,
+     "T1:0.01"
+    ],
+    [
+     5.0,
+     "T2:0.01"
+    ],
+    [
+     3.0,
+     "T1:0.001"
+    ],
+    [
+     7.0,
+     "C:0.0005"
+    ]
+   ]
+  },
+  "band_pieces": [1, 4, 16]
+ },
+ "tables": {
+  "note": "Shield table construction settings (design): the grid of each state (a uniform step from `from` to the SysML upper limit), the grid of the scalar function k(T), and how far a strict SysML bound is moved inward (clarity/taylor_lookup/table_inputs.py). hold_subdivisions: the pieces of each hold for the whole-hold control bound (clarity/taylor_lookup/prepare.py);",
+  "strict_margin": "1e-12",
+  "hold_subdivisions": 16,
+  "grid": [
+   {
+    "from": 0,
+    "step": 0.125
+   },
+   {
+    "from": 300,
+    "step": 0.25
+   }
+  ],
+  "scalar_grid": {
+   "from": 300,
+   "step": 0.25,
+   "state": 1
+  }
+ }
+}

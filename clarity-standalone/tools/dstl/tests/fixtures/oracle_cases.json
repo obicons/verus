@@ -1,0 +1,9 @@
+{
+  "hand_calculated": [
+    {"name":"bootstrap", "theta":[0,0.1,0.2], "limit":0.35, "expected":[1.0,0.7142857142857143,0.42857142857142855]},
+    {"name":"until_switch_inclusive", "phi":[0.5,-0.5], "psi":[-1,0.5], "expected":-0.5},
+    {"name":"zero_le_negated", "x":[0], "expected_truth":false, "expected_margin":-0.0},
+    {"name":"nonzero_lower_window", "x":[0,1,2,3], "window":[0.1,0.3], "expected":1.0},
+    {"name":"strict_zero", "x":[0], "expected_truth":false, "expected_margin":0.0}
+  ]
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clarity-dstl"
+version = "0.1.1"
+description = "Source-bound SysML v2 companions for temporal logic and differentiable robustness"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = ["torch>=2.6,<3"]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2"]
+reference = ["vehicle-stl @ git+https://github.com/ggustavs/vehicle-stl.git@c97f91eda3960a02cc19b3b4e995e40c67dfb894"]
+
+[project.scripts]
+clarity-dstl = "clarity_dstl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

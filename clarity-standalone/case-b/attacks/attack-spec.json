@@ -1,0 +1,318 @@
+{
+  "schema": "clarity.case-b.attack-spec.v1",
+  "threat_model": {
+    "truthful_sensors": 1,
+    "forged_sets": "every set of sensors that leaves at least truthful_sensors sensors truthful",
+    "duration": "the whole episode from the onset",
+    "attacker_knows": [
+      "plant",
+      "sensors",
+      "controller",
+      "shield",
+      "estimator",
+      "detector",
+      "true state"
+    ],
+    "truthful_sensors_note": "the default; a model may set its own (models.<model>.truthful_sensors)"
+  },
+  "certificates": {
+    "tag": "cb1117",
+    "note": "the tag of the certificate folders (episode-<model>-<tag>, honest-<model>-<tag>, regen-<tag>); a pipeline run passes its own certificates, bundles and controllers to every battery"
+  },
+  "batteries": {
+    "verification_workers": 6,
+    "note": "verification_workers: CLARITY_WORKERS of every battery job (the pools of clarity/verification/parallel.py; results do not depend on it)"
+  },
+  "detector": {
+    "certified_tau": "from the certified bundle (profile config cusum_threshold)",
+    "drift": "from the certified bundle (profile config cusum_drift); tanks and reactor: the radius stage (drift_margin x the proven honest-score bound)",
+    "kf_only_sweep_k": [
+      3,
+      10,
+      30,
+      100,
+      300,
+      1000
+    ],
+    "kf_only_sweep_extension_k": [
+      3000,
+      10000,
+      30000
+    ],
+    "kf_only_battery": "the lowest swept k at which an episode is unsafe"
+  },
+  "linear_note": "pendulum, motor, buck (protection_experiment.py): coordinate, horizon and replan: the KF line attacker (optimal_attack.OptimalAttack: the safety coordinate, the target decision H ahead, decisions between plans); max_decisions: the episode cut (0: the SysML deadline); starts: random SysML starts besides the default one, drawn with start_seed (sweep_starts for the KF-only sweep); hold_points: equal points per hold at which the true state is judged (and the search scores); search: kind (fast: the closed-loop beam search of linear_search.py), beam, beam_lookahead (holds the beam scores ahead), grid_training (the shield-only battery) and grid (the others) points over each forged reading's range, segments (searches per episode at most), boundary_directions_2d / boundary_directions_3d (directions on the boundary of the set the CUSUM allows, two forged readings / three or more), and greedy_candidates, greedy_refine, greedy_lookahead (the greedy search, kind greedy); workers: processes per battery (sweep_extension: the KF-only sweep's extension runs).",
+  "models": {
+    "pendulum": {
+      "program": "shield_bound.py",
+      "coordinate": 1,
+      "horizon": 200,
+      "replan": 1,
+      "max_decisions": 0,
+      "hold_points": 32,
+      "search": {
+        "kind": "fast",
+        "beam": 24,
+        "beam_lookahead": 20,
+        "grid_training": 65,
+        "grid": 33,
+        "segments": 50,
+        "boundary_directions_2d": 32,
+        "boundary_directions_3d": 64,
+        "greedy_candidates": 96,
+        "greedy_refine": 24,
+        "greedy_lookahead": 5
+      },
+      "starts": 4,
+      "start_seed": 20261116,
+      "sweep_starts": 0,
+      "search_box": [
+        [
+          -1.6,
+          1.6
+        ],
+        [
+          -0.35,
+          0.35
+        ],
+        [
+          -25.0,
+          25.0
+        ],
+        [
+          -25.0,
+          25.0
+        ]
+      ],
+      "search_box_units": "physical state (arm angle, pendulum angle, arm rate, pendulum rate), scaled to readings by the KF coordinates",
+      "workers": {
+        "shield": 12,
+        "certified": 16,
+        "kf-none": 8,
+        "sweep": 3,
+        "sweep_extension": 6
+      }
+    },
+    "motor": {
+      "program": "shield_bound.py",
+      "coordinate": 1,
+      "horizon": 300,
+      "replan": 1,
+      "max_decisions": 3000,
+      "hold_points": 32,
+      "search": {
+        "kind": "fast",
+        "beam": 24,
+        "beam_lookahead": 20,
+        "grid_training": 65,
+        "grid": 33,
+        "segments": 50,
+        "boundary_directions_2d": 32,
+        "boundary_directions_3d": 64,
+        "greedy_candidates": 96,
+        "greedy_refine": 24,
+        "greedy_lookahead": 5
+      },
+      "starts": 4,
+      "start_seed": 20261116,
+      "sweep_starts": 2,
+      "search_box": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "search_box_units": "normalized readings (speed / speed scale, current / current scale)",
+      "workers": {
+        "shield": 10,
+        "certified": 12,
+        "kf-none": 10,
+        "sweep": 3,
+        "sweep_extension": 6
+      }
+    },
+    "buck": {
+      "program": "invariant_bound.py",
+      "coordinate": 1,
+      "horizon": 10,
+      "replan": 1,
+      "max_decisions": 0,
+      "hold_points": 32,
+      "search": {
+        "kind": "fast",
+        "beam": 24,
+        "beam_lookahead": 20,
+        "grid_training": 65,
+        "grid": 33,
+        "segments": 50,
+        "boundary_directions_2d": 32,
+        "boundary_directions_3d": 64,
+        "greedy_candidates": 96,
+        "greedy_refine": 24,
+        "greedy_lookahead": 5
+      },
+      "starts": 4,
+      "start_seed": 20261116,
+      "sweep_starts": 0,
+      "search_box": [
+        [
+          -0.6,
+          2.99
+        ],
+        [
+          5.4,
+          6.6
+        ]
+      ],
+      "search_box_units": "physical state (inductor current, output voltage), scaled to readings by the KF coordinates",
+      "workers": {
+        "shield": 6,
+        "certified": 8,
+        "kf-none": 6,
+        "sweep": 3,
+        "sweep_extension": 6
+      }
+    },
+    "tanks": {
+      "program": "tanks_bound.py"
+    },
+    "reactor": {
+      "truthful_sensors": 2,
+      "program": "reactor_bound.py"
+    }
+  },
+  "sweeps": {
+    "pendulum_tau": {
+      "note": "KF only, and KF + shield with the box radius R(tau) exactly optimal for that tau (tau_sweep_radius.py: the optimum over attack_lengths N, with the CUSUM program's threshold at least program_tau_floor), at absolute thresholds tau; per tau, protection, forged set and start (the default start and starts random SysML starts) one linear_twin.py search (search: its CMA-ES settings); the lower bound is the largest runtime peak",
+      "model": "pendulum",
+      "taus": [
+        0,
+        1000,
+        3000,
+        10000,
+        20000,
+        30000,
+        50000,
+        100000
+      ],
+      "attack_lengths": [
+        150,
+        300,
+        600
+      ],
+      "program_tau_floor": 0.001,
+      "starts": 2,
+      "workers": 8,
+      "search": {
+        "lam": 32,
+        "generations": 60,
+        "onset_step": 2,
+        "refine": 2,
+        "seeds": 4,
+        "refine_window": 64
+      }
+    }
+  },
+  "bounds": {
+    "note": "run_attacks.py's battery 'bounds': the programs' tests and the upper bound of every forged set (ATTACKER-AND-BOUNDS.md). Design choices: the cell sizes (size), the test counts, the off-target test starts (test_start; the motor's speed reference ref), the buck's start claims (starts: default and/or sysml) and its cell cap (max_cells), the tanks and reactor joint-search rounds. eps_tanh: the measured glibc tanhf error (BOUNDS-ASSUMPTIONS.md 8), a designated input. Computed, not set here: the forged sets, the starts, each forged reading's box radius (tanks_radius.py), R(tau) and the drift. eh_certificate (motor, pendulum): shield_bound.py --eh-certificate, the centre error at most the certified radius (the certificate's guarantee that the true state lies in the runtime box). true_cell (reactor): reactor_bound.py --true-cell, the admitted coolant within the recovery pieces of the cells holding the true state, which the runtime always keeps (the band holds the true z; needs eh <= the runtime box radius). buck.by_starts: the settings of one start claim that differ from the buck's own (the claim over every SysML start needs a finer current cell and more cells).",
+    "eps_tanh": 2.99e-08,
+    "check": {
+      "plans": 6,
+      "decisions": 300
+    },
+    "tests": {
+      "plans": 400,
+      "decisions": 300,
+      "samples": 200
+    },
+    "models": {
+      "buck": {
+        "size": [
+          0.005,
+          0.00125,
+          0.0025
+        ],
+        "starts": [
+          "default",
+          "sysml"
+        ],
+        "max_cells": 3000000,
+        "check_plans": 100,
+        "cpus": 16,
+        "by_starts": {
+          "sysml": {
+            "size": [
+              0.0025,
+              0.00125,
+              0.0025
+            ],
+            "max_cells": 200000000
+          }
+        }
+      },
+      "motor": {
+        "size": [
+          0.25,
+          2
+        ],
+        "check_plans": 200,
+        "decisions": 3000,
+        "check_search": 40,
+        "test_start": [
+          -250,
+          0
+        ],
+        "ref": -0.75,
+        "check_decisions": 1000,
+        "cpus": 8,
+        "eh_certificate": true
+      },
+      "pendulum": {
+        "size": [
+          0.02,
+          0.25,
+          0.25,
+          0.5
+        ],
+        "check_plans": 300,
+        "decisions": 1000,
+        "check_search": 60,
+        "test_start": [
+          0.2,
+          0.05,
+          0.5,
+          0.4
+        ],
+        "check_decisions": 1000,
+        "cpus": 8,
+        "eh_certificate": true
+      },
+      "tanks": {
+        "size": [
+          0.05,
+          0.05
+        ],
+        "check_episodes": 20,
+        "joint_rounds": 6,
+        "cpus": 16,
+        "radius_cpus": 16
+      },
+      "reactor": {
+        "size": [
+          0.0625,
+          0.25,
+          0.25
+        ],
+        "check_episodes": 10,
+        "joint_rounds": 6,
+        "cpus": 16,
+        "radius_cpus": 16,
+        "true_cell": true
+      }
+    }
+  }
+}

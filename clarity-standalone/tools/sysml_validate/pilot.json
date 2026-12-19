@@ -1,0 +1,9 @@
+{
+  "release": "2026-09",
+  "version": "0.63.0",
+  "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/download/2026-09/jupyter-sysml-kernel-0.63.0.zip",
+  "zip_sha256": "de815646d0d3ca9499914c94a64ea156ae60926866534fbae6fe0607953bf321",
+  "jar": "jupyter-sysml-kernel-0.63.0-all.jar",
+  "jar_sha256": "0de2fb9fdc19da3c00194bbb7e394a793e579a1e02f171279544e83e4a1fb376",
+  "license": "PILOT-LICENSE (Eclipse Public License 2.0)"
+}

@@ -1,0 +1,7 @@
+**/.venv
+
+# Python caches and macOS metadata, anywhere in the repository
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

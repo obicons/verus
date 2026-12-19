@@ -1,0 +1,9 @@
+# Runtime dependencies. The recorded results used exactly these versions (Python 3.14.4, Linux x86-64).
+numpy==2.5.4
+scipy==1.18.1
+gmpy2==2.3.2          # exact rational arithmetic (GMP)
+python-flint==0.9.0   # interval arithmetic (Arb) for validated plant steps
+cvxpy==1.9.3          # convex programs (Case B envelopes, attack programs)
+clarabel==0.11.1      # interior-point solver used directly and through cvxpy
+jdk4py==25.0.2.1      # Java runtime for the official SysML v2 validator
+pytest==9.2.0         # the combined proof runs its unit and mutation tests

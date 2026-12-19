@@ -1,0 +1,320 @@
+{
+ "schema": "clarity.model-design.v1",
+ "model": "pendulum",
+ "about": "Design choices for this model (not model facts): read by the pipeline and Case B; model facts stay in model.sysml. Expressions are exact rationals over the model's sensor.* and plant.* attributes, h (the hold period) and root12 = sqrt(1/12) in binary64.",
+ "kf": {
+  "note": "Four sensors, one per state (2026-11-15). Measurement weights: each sensor's SysML reading error as a uniform error, std = step/sqrt(12) (encoders: step = the resolution; rate sensors: step = 2*precision; sqrt(1/12) in binary64, a design weight). Process weight (white acceleration): 3/100, the grid value (0.02, 0.03, 0.04, 0.05, 0.07) with the smallest estimated pendulum-angle attack radius over every truthful sensor (0.02 and 0.03 tie at 0.118 rad; 0.03 has the smaller rate radii); the SysML plant is noiseless. Initialization: each state from its own reading, initial std = that reading's std. support_suffix: the window length of the support linear programs the pipeline solves (proposals; the bundle step checks each bound exactly).",
+  "values": {
+   "weight": "3/100",
+   "angle": "sensor.angleResolutionRadians*root12",
+   "arm_rate": "2*sensor.armRatePrecisionRadiansPerSecond*root12",
+   "pendulum_rate": "2*sensor.pendulumRatePrecisionRadiansPerSecond*root12"
+  },
+  "measurements": [
+   [
+    "armAngleRadians",
+    "armAngleRadians"
+   ],
+   [
+    "pendulumAngleFromUprightRadians",
+    "pendulumAngleFromUprightRadians"
+   ],
+   [
+    "armAngularVelocityRadiansPerSecond",
+    "armAngularVelocityRadiansPerSecond"
+   ],
+   [
+    "pendulumAngularVelocityRadiansPerSecond",
+    "pendulumAngularVelocityRadiansPerSecond"
+   ]
+  ],
+  "coordinates": null,
+  "noise": {
+   "KalmanProcessNoise": {
+    "units": [
+     "arm",
+     "pendulum"
+    ],
+    "rows": [
+     {
+      "arm": "h*h/2*weight"
+     },
+     {
+      "pendulum": "h*h/2*weight"
+     },
+     {
+      "arm": "h*weight"
+     },
+     {
+      "pendulum": "h*weight"
+     }
+    ]
+   },
+   "KalmanMeasurementNoise": {
+    "units": [
+     "armAngle",
+     "pendulumAngle",
+     "armRate",
+     "pendulumRate"
+    ],
+    "rows": [
+     {
+      "armAngle": "angle"
+     },
+     {
+      "pendulumAngle": "angle"
+     },
+     {
+      "armRate": "arm_rate"
+     },
+     {
+      "pendulumRate": "pendulum_rate"
+     }
+    ]
+   },
+   "KalmanInitialNoise": {
+    "units": [
+     "armAngle",
+     "pendulumAngle",
+     "armRate",
+     "pendulumRate"
+    ],
+    "rows": [
+     {
+      "armAngle": "angle"
+     },
+     {
+      "pendulumAngle": "angle"
+     },
+     {
+      "armRate": "arm_rate"
+     },
+     {
+      "pendulumRate": "pendulum_rate"
+     }
+    ]
+   }
+  },
+  "support_suffix": 300
+ },
+ "cusum": {
+  "note": "CUSUM g = max(0, g + r'S^-1 r - drift), alarm when g > threshold. drift = drift_margin x a proven upper bound on every honest score r'S^-1 r of the KF (clarity/verification/honest_score.py); direction_grid: the resolution (a power of two) of the direction grid on the cube's faces that bound uses (tightness only, the bound is proven for any).",
+  "threshold": 1e-09,
+  "drift_margin": 1.1,
+  "direction_grid": 32
+ },
+ "tables": {
+  "note": "Shield table construction settings (design; recorded in the table manifest). strict_margin: how far a strict SysML bound (< or >) is moved inward for the table limits (clarity/taylor_lookup/table_inputs.py); limit_cushion: how far every table limit is moved inward (the binary64 value of the number written). hold_subdivisions: the pieces of each hold for the whole-hold control bound (clarity/taylor_lookup/prepare.py); safety_cells: the safety table cells per state over the recovery box;",
+  "recovery_grid": [
+   80,
+   80,
+   80
+  ],
+  "strict_margin": "1e-12",
+  "safety_cells": [
+   16,
+   16,
+   16
+  ],
+  "hold_subdivisions": 32,
+  "limit_cushion": "1e-6"
+ },
+ "training": {
+  "note": "Training settings (design): the reward, the PPO recipe and schedule, and the pretraining settings. seed_stream: the model's index in the random-number streams of training and evaluation (keeps each model's streams distinct).",
+  "reward": {
+   "stateWeights": {
+    "armAngleRadians": 15.0,
+    "pendulumAngleFromUprightRadians": 4.0,
+    "armAngularVelocityRadiansPerSecond": 0.5,
+    "pendulumAngularVelocityRadiansPerSecond": 0.2
+   },
+   "voltageWeight": 1.0,
+   "normalizationArmAngleRadians": 1.5707963267948966,
+   "rewardScale": 0.01,
+   "correctionWeight": 0.1,
+   "discountSeconds": 3.0,
+   "traceSeconds": 0.5
+  },
+  "observation_scales": {
+   "armAngleRadians": 2.0,
+   "pendulumAngleFromUprightRadians": 0.15,
+   "armAngularVelocityRadiansPerSecond": 3.0,
+   "pendulumAngularVelocityRadiansPerSecond": 3.0,
+   "targetArmAngleRadians": 1.5707963267948966
+  },
+  "scenarios": {
+   "note": "The scenario banks (clarity/pendulum/scenarios.py): the smallest target magnitude and the smallest start distance from the target (a nonterminal start), in degrees; the start groups and the target range are the SysML's.",
+   "smallest_target_degrees": 1.5,
+   "start_margin_degrees": 1.05
+  },
+  "ppo": {
+   "recipe": {
+    "policy": {
+     "obs_dim": 5,
+     "action_dim": 1,
+     "hidden_sizes": [
+      64,
+      64
+     ],
+     "critic_obs_dim": 5,
+     "critic_hidden_sizes": [
+      64,
+      64
+     ],
+     "initial_std": [
+      1.0
+     ],
+     "mean_transform": "anchored",
+     "mean_scale": 10.0,
+     "anchor_matrix": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.7853981852531433
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "log_std_bounds": [
+      -5.0,
+      2.0
+     ],
+     "dtype": "float32",
+     "action_coordinates": "voltage",
+     "observation_coordinates": "adapter"
+    },
+    "settings": {
+     "family": "continuous",
+     "gamma": 0.9966722160545233,
+     "lam": 1.0,
+     "epochs": 4,
+     "minibatch_size": 256,
+     "clip": 0.2,
+     "entropy": 0.001,
+     "value_weight": 0.5,
+     "max_grad_norm": 0.5,
+     "adam_epsilon": 1e-08,
+     "target_kl": null
+    },
+    "metadata": {
+     "format": "clarity.pendulum_split_feedforward_policy.v1",
+     "proposal_hold_steps": 1,
+     "action_coordinates": "voltage",
+     "model": "pendulum",
+     "faithful_settings": {
+      "family": "continuous",
+      "gamma": 0.9966722160545233,
+      "lam": 1.0,
+      "epochs": 4,
+      "minibatch_size": 256,
+      "clip": 0.2,
+      "entropy": 0.001,
+      "value_weight": 0.5,
+      "max_grad_norm": 0.5,
+      "adam_epsilon": 1e-08,
+      "target_kl": null
+     }
+    }
+   },
+   "validation_cases": 30,
+   "selection": "default (runtime_adapters.selection_score)",
+   "episodes_per_update": 1,
+   "learning_rates": {
+    "actor": 0.001,
+    "critic": 0.001,
+    "std": 0.001
+   },
+   "learning_rate_schedule": "linear to zero over the updates",
+   "value_normalization": true
+  },
+  "pretraining": {
+   "epochs": 200,
+   "learning_rate": 0.001,
+   "learning_rate_schedule": "constant",
+   "batch": 256,
+   "seed_offset": 90000,
+   "data_seeds": {
+    "train": 73101,
+    "validation": 94109
+   },
+   "minimum_stratum_examples": 8,
+   "teacher": {
+    "note": "The teacher's law and gains (clarity/initialization/sysml_teacher.py); the physics, the steady state, the tracked state, the safety bounds and the input range come from the SysML. Gains are per second unless time_unit_seconds is given; a gain may be an expression over SysML attributes written part.attribute.",
+    "law": "state-feedback",
+    "gains": {
+     "armAngleRadians": "system::controller::armAngleGain",
+     "pendulumAngleFromUprightRadians": "system::controller::pendulumAngleGain",
+     "armAngularVelocityRadiansPerSecond": "system::controller::armAngularVelocityGain",
+     "pendulumAngularVelocityRadiansPerSecond": "system::controller::pendulumAngularVelocityGain"
+    }
+   },
+   "sampling": {
+    "note": "Pretraining sampling (clarity/initialization/collectors.py): strata, counts and probe spreads, design choices. density multiplies every per-stratum point count; rollout_samples_per_stage x density samples are kept from each third of a rollout.",
+    "density": 10,
+    "rollout_samples_per_stage": 24,
+    "bank_size": 64,
+    "bank_repetitions": {
+     "train": 2,
+     "validation": 1
+    },
+    "target_degrees": [
+     1.5,
+     90.0
+    ],
+    "target_bins": 8,
+    "probes_per_bin_sign": 8,
+    "probe_arm_offset_degrees": [
+     1.1,
+     3.0
+    ],
+    "probe_pendulum_degrees": 1.0,
+    "probe_rate": 0.15,
+    "rollout_steps": 1000,
+    "probe_steps": 100
+   }
+  },
+  "seed_stream": 0
+ },
+ "case_b": {
+  "note": "Case B settings read by the pipeline stages (clarity/stages/case_b.py). initial_error_bound: the assumed bound on the estimator's initial error, the same input for every model, per state coordinate in physical units (ASSUMPTIONS.md 4.9). honest: the honest-run counts (SysML targets and random SysML starts) and the seed of the random starts (honest_episodes.py). certificate_runs: the certificate's evidence runs (compose_episode.py step 8: the default start, and random SysML starts drawn with seed). nuxmv_timeout_seconds: the time allowed for each nuXmv proof of the episode certificate. threshold_sweep: the tau-sweep attack battery (CUSUM threshold sweep) runs for this model.",
+  "initial_error_bound": "0.000001",
+  "honest": {
+   "targets": 41,
+   "starts": 5,
+   "seed": 20261115
+  },
+  "certificate_runs": {
+   "seed": 20261115
+  },
+  "nuxmv_timeout_seconds": 120,
+  "threshold_sweep": true
+ }
+}

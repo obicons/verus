@@ -1,0 +1,128 @@
+{
+  "version": "2.2.0",
+  "note": "official nuXmv releases by platform (platform.system()-platform.machine()); the macOS release is arm64",
+  "releases": {
+    "Linux-x86_64": {
+      "url": "https://nuxmv.fbk.eu/downloads/2.2.0/nuXmv-2.2.0-linux64.tar.xz",
+      "sha256": "d31709895ae2d7737e1e3c59eec9442c76527d2273380eaff6f3aea8cce9f946",
+      "files": [
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/bin/nuXmv",
+          "destination": "libexec/nuXmv",
+          "sha256": "758c252e60ad92072e64a8790e4dd8b5c6c1460a1cffdf2ecf889b768a125dfe"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libxml2.so.2",
+          "destination": "lib/libxml2.so.2",
+          "sha256": "37ccd41c2833973912ac386d1ed978a291086f1f4c0c66099124d74cc120e0c1"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libicuuc.so.70",
+          "destination": "lib/libicuuc.so.70",
+          "sha256": "4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libicudata.so.70",
+          "destination": "lib/libicudata.so.70",
+          "sha256": "c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/LICENSE.txt",
+          "destination": "LICENSE.txt",
+          "sha256": "b7f5647fc453362a3693767100fcc56879a9cbe50c614da57d94744326f5dd1f"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libbsd.so.0",
+          "destination": "lib/libbsd.so.0",
+          "sha256": "e4ad21c203d8e8b9b7f49071311339af6b438026e1ad236403e3b379b022f23d"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libedit.so.2",
+          "destination": "lib/libedit.so.2",
+          "sha256": "81dbdf431b1d828bad9e2511b562310bd3f0bdb1bad998775406d2784426fd66"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libgmp.so.10",
+          "destination": "lib/libgmp.so.10",
+          "sha256": "4dc20a901c6951e678e216e959da2534bcef7053e6efdf1492509baf142282b0"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/liblzma.so.5",
+          "destination": "lib/liblzma.so.5",
+          "sha256": "493cb401ab4aa3bba611ca464d12996afb3b327940d29476f535f999e167439b"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libmd.so.0",
+          "destination": "lib/libmd.so.0",
+          "sha256": "bb376813876bb214535bbbdac70f2c0c4b00baecb81557dab78a79518248df06"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libtinfo.so.6",
+          "destination": "lib/libtinfo.so.6",
+          "sha256": "1594d475b771bf8cbb547f0e9b0c842ec37628d42c6747960b4d7c12a4cf4427"
+        },
+        {
+          "member": "nuXmv-2.2.0-linux64/usr/local/lib/x86_64-linux-gnu/libz.so.1",
+          "destination": "lib/libz.so.1",
+          "sha256": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370"
+        }
+      ]
+    },
+    "Darwin-arm64": {
+      "url": "https://nuxmv.fbk.eu/downloads/2.2.0/nuXmv-2.2.0-macos64.tar.xz",
+      "sha256": "c552453e5e095c9181e7d800ba0fd5786752c25b7e16bff92c1ab2616f001d0d",
+      "files": [
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/bin/nuXmv",
+          "destination": "libexec/nuXmv",
+          "sha256": "63dfcc20537a9faebf2de04910109839f25c2cd11c31846a0073ed8e0580d014"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/lib/libxml2.16.dylib",
+          "destination": "lib/libxml2.16.dylib",
+          "sha256": "6a04dd8928ae18404437a540cd87e91012db685a7c82edd21f1a48125856dea7"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/lib/libgmp.10.dylib",
+          "destination": "lib/libgmp.10.dylib",
+          "sha256": "8ad0840f66797173c37388222b38048a96b607dffd4cb09b3e8715e98aac0ac7"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/lib/libedit.0.dylib",
+          "destination": "lib/libedit.0.dylib",
+          "sha256": "99021483e9206473b9ece312a482daefdb0d7136797001133f5add96d1240812"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/lib/libncurses.6.dylib",
+          "destination": "lib/libncurses.6.dylib",
+          "sha256": "bfec6fd623655d6504f8caa9001f33001d09867d7e7ad1b575008e83a15e28ec"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/lib/libz.1.dylib",
+          "destination": "lib/libz.1.dylib",
+          "sha256": "3c36d65a8a5e17ad3174643c401bf025ffb389c2f3f42459739599f6a55384cb"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/lib/libiconv.2.dylib",
+          "destination": "lib/libiconv.2.dylib",
+          "sha256": "cf545fbecdfb4dbb57edbc1d6d1309fbc62060c5079a3445d9c2b9846b073625"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/lib/libicuuc.78.dylib",
+          "destination": "lib/libicuuc.78.dylib",
+          "sha256": "bd2276a56d2b84ce51083747ebe28d9f2694c0f8e55b4e0dd4fa503952c3e75d"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/usr/local/lib/libicudata.78.dylib",
+          "destination": "lib/libicudata.78.dylib",
+          "sha256": "cff437f99cd7f12a09a39d63a0798a37d8bc810139044094123fa62588993bf9"
+        },
+        {
+          "member": "nuXmv-2.2.0-macos64/LICENSE.txt",
+          "destination": "LICENSE.txt",
+          "sha256": "b7f5647fc453362a3693767100fcc56879a9cbe50c614da57d94744326f5dd1f"
+        }
+      ]
+    }
+  }
+}
